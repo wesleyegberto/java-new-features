@@ -23,6 +23,28 @@ To run each example use: `java --enable-preview --source 28 <FileName.java>`
   * deprecate the non-generational mode
   * default mode: `XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational`
   * to use non-generational mode: `-XX:+UseShenandoahGC -XX:ShenandoahGCMode=satb`
+* **Strict Field Initialization in the JVM**
+  * a strictly-initialized field _must_ be initialized before it is read
+    * it cannot have fallback to its default value (`0`, `false` or `null`)
+  * it is called strict field initialization because it imposes additional restrictions on the code that initializes fields
+  * this JEP brings a model for field initialization which has stronger integrity guarantees
+    * it is impossible to have unexpected default values and inconsistent final fields
+    * the rules are enforced even when performing read/write with reflection (`Field` or `VarHandle`) during class initialization
+  * characteristics:
+    * can be used in any field (static, non-static, final or non-final)
+    * does not have a default value
+    * cannot be read before it has been explicitly initialized
+    * if it is final, all reads produce the same value
+    * final fields cannot be mutated by deep reflection (it will not use the flag `enable-final-field-mutation`)
+  * the compiler is responsible for choosing which fields are designated strictly-initialized
+    * it will analyze the field usage based on the language features used in source code
+    * a strictly-initialized field will have a new flag in the class file, `ACC_STRICT_INIT` (`0x0800`)
+  * strictly-initialized fields require a custom deserialization
+    * we should implement specific methods for object serialization and deserialization
+    * this causes a replacement object to be serialized and deserialized in place of the object with strictly-initialized fields
+    * methods to implement:
+      * [writeReplace](https://download.java.net/java/early_access/jdk28/docs/specs/serialization/output.html#the-writereplace-method)
+      * [readResolve](https://download.java.net/java/early_access/jdk28/docs/specs/serialization/input.html#the-readresolve-method)
 * **Simple JSON API**
   * a simple standard API for parsing and generating JSON documents that conform to [RFC 8259](https://www.rfc-editor.org/info/rfc8259/)
   * this JEP replaces the [JEP 198 - Light-Weight JSON API](https://openjdk.org/jeps/198)
