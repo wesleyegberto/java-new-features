@@ -14,6 +14,8 @@ To run each example use: `java --enable-preview --source 28 <FileName.java>`
 * [544](https://openjdk.org/jeps/544) - Ahead-of-Time Code Compilation
 * [545](https://openjdk.org/jeps/545) - Faster Startup and Warmup with ZGC
 * [546](https://openjdk.org/jeps/546) - Adaptive Heap Sizing for ZGC
+* [547](https://openjdk.org/jeps/547) - Lazy Constants (Fourth Preview)
+* [548](https://openjdk.org/jeps/548) - Vector API (Thirteenth Incubator)
 
 ## Features
 
@@ -194,6 +196,8 @@ To run each example use: `java --enable-preview --source 28 <FileName.java>`
     * `-XX:AOTMode=required`: requires the JVM to use the full AOT cache, failing if cache violates any constraint
     * `-XX:+UnlockDiagnosticVMOptions -XX:-AOTCodeCaching`: disable the AOT cache
   * we can use the environment variable `JDK_AOT_VM_OPTIONS` to pass options
+* **Lazy Constants**
+  * re-preview without change
 
 ## Links
 

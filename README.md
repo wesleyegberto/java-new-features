@@ -31,6 +31,8 @@ Explore the Java platform evolution from Java 8 onwards.
   * Ahead-of-Time Code Compilation
   * Faster Startup and Warmup with ZGC
   * Adaptive Heap Sizing for ZGC
+  * Lazy Constants (preview 4)
+  * Vector API (incubator)
 
 * [Java 27](java-27/) (Sep, 2026)
   * Make G1 the Default Garbage Collector in All Environments
